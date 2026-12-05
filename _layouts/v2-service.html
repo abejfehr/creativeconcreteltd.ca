@@ -1,0 +1,95 @@
+---
+layout: v2
+lightbox: true
+---
+{%- comment -%}
+  Projects are matched to a service by tag (match_tags) or by a word in the
+  project title (match_keywords), both set in the service's front matter.
+{%- endcomment -%}
+{%- assign matches = "" | split: "" -%}
+{%- for story in site.data.stories -%}
+  {%- assign hit = false -%}
+  {%- for tag in story.tags -%}
+    {%- if page.match_tags contains tag %}{% assign hit = true %}{% endif -%}
+  {%- endfor -%}
+  {%- assign t = story.title | downcase -%}
+  {%- for kw in page.match_keywords -%}
+    {%- if t contains kw %}{% assign hit = true %}{% endif -%}
+  {%- endfor -%}
+  {%- if hit %}{% assign matches = matches | push: story %}{% endif -%}
+{%- endfor -%}
+{%- assign services = site.services | sort: "order" -%}
+
+<section class="page-hero">
+  <div class="page-hero-media"{% if page.image_position %} style="--focus: {{ page.image_position }}"{% endif %}>
+    {% picture v2-hero images/originals/{{ page.image }} --alt {{ page.title }} %}
+  </div>
+  <div class="container page-hero-content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/v2/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/v2/services/">Services</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.title }}</span>
+    </nav>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container with-sidebar">
+    <article class="prose">
+      {{ content }}
+
+      {% if page.includes %}
+      <h2>What we offer</h2>
+      <ul class="checklist">
+        {%- for item in page.includes %}
+        <li>{{ item }}</li>
+        {%- endfor %}
+      </ul>
+      {% endif %}
+    </article>
+
+    <aside class="sidebar">
+      <div class="card quote-card">
+        <h2>Get a quote</h2>
+        <p>Tell us about your {{ page.short_title | default: page.title | downcase }} project and we'll get back to you.</p>
+        <a class="btn btn-primary btn-block" href="/v2/contact/?service={{ page.slug }}">Request a quote</a>
+        <a class="btn btn-outline btn-block" href="tel:+12043320492">(204) 332-0492</a>
+      </div>
+      <div class="card">
+        <h2>Service area</h2>
+        <p class="service-area-text">{{ page.service_area | default: site.data.service_area.local.summary }}.</p>
+      </div>
+      <div class="card">
+        <h2>Our services</h2>
+        <ul class="side-nav">
+          {%- for s in services %}
+          <li><a href="{{ s.url }}"{% if s.url == page.url %} aria-current="page"{% endif %}>{{ s.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ page.short_title | default: page.title }} projects</h2>
+      {% if matches.size > 0 %}<p>A selection of our past work. Click a project to see more photos.</p>{% endif %}
+    </div>
+    {% if matches.size > 0 %}
+    <div class="project-grid">
+      {%- for story in matches %}
+      {% include v2/project-card.html story=story group=forloop.index %}
+      {%- endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p>We don't have photos of this kind of work online yet. Get in touch and we'll be happy to talk about past projects.</p>
+      <a class="btn btn-primary" href="/v2/contact/?service={{ page.slug }}">Ask about your project</a>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -12,3 +12,20 @@ presets:
       mobile: 500px # For screens 500px or smaller, images will be 500px wide
       tablet: 800px # For screens 800px or smaller, images will be 800px wide
     size: 500px # Default size when not constrained by media query
+
+  # v2 redesign presets
+  v2-card:
+    widths: [400, 800]
+    formats: [webp, original]
+    crop: "4:3"
+    sizes:
+      mobile: 100vw
+      tablet: 50vw
+    size: 400px
+    attributes:
+      img: 'loading="lazy"'
+
+  v2-hero:
+    widths: [960, 1440, 2000]
+    formats: [webp, original]
+    size: 100vw

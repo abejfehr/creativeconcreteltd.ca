@@ -1,5 +1,9 @@
 redesign-2025
 
+to do
+- youtube links somehow
+- I don't like how the modal looks for getting a quote
+
 - "header"
   - make a CC-only logo for mobile
   - move the quote button to the top on mobile

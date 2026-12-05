@@ -1,0 +1,11 @@
+# Used by the v2 pages. Most work is local; some services are worth travelling for.
+# A service can override the local area with `service_area:` in its front matter.
+
+local:
+  towns: [Winkler, Morden, Altona, Morris, Carman]
+  summary: Winkler, Morden, Altona, Morris, Carman and the rest of the Pembina Valley
+
+# Work we'll travel further for
+extended:
+  services: Countertops, tables and benches
+  summary: Manitoba, Saskatchewan and northwestern Ontario, including Kenora

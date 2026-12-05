@@ -1,0 +1,33 @@
+---
+# A summary of the site for AI tools (https://llmstxt.org).
+# Turned off until v2 replaces the current site, since it links to v2 pages.
+# To publish it, delete the line below.
+published: false
+layout: null
+---
+{%- assign services = site.services | sort: "order" -%}
+{%- assign area = site.data.service_area -%}
+{%- assign base = "https://www.creativeconcreteltd.ca" -%}
+# Creative Concrete Ltd
+
+> Residential and commercial concrete contractor based in Winkler, Manitoba, Canada. Most work is in {{ area.local.summary }}. {{ area.extended.services }} are also made for customers across {{ area.extended.summary }}.
+
+Creative Concrete custom makes each project for the client. Work includes decorative stamped, coloured and exposed aggregate concrete; hand-cast countertops, vanities and sinks; concrete furniture; and structural work such as ICF foundations, grade beams and retaining walls.
+
+- Phone: (204) 332-0492
+- Email: henry@creativeconcreteltd.ca
+- Based in: Winkler, Manitoba
+- Local service area: {{ area.local.summary }}
+- Extended service area ({{ area.extended.services | downcase }}): {{ area.extended.summary }}
+- Quotes: {{ base }}/v2/contact/
+
+## Services
+
+{% for s in services -%}
+- [{{ s.title }}]({{ base }}{{ s.url }}): {{ s.summary }}{% if s.service_area %} {{ s.service_area }}.{% endif %}
+{% endfor %}
+## Optional
+
+- [Project gallery]({{ base }}/v2/gallery/): Photos of past projects, filterable by service
+- [About]({{ base }}/v2/about/): About the company
+- [Facebook](https://www.facebook.com/profile.php?id=61586069667008): Recent work and updates
