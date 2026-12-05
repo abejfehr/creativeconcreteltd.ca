@@ -1,8 +1,5 @@
 ---
 # A summary of the site for AI tools (https://llmstxt.org).
-# Turned off until v2 replaces the current site, since it links to v2 pages.
-# To publish it, delete the line below.
-published: false
 layout: null
 ---
 {%- assign services = site.services | sort: "order" -%}
@@ -19,7 +16,7 @@ Creative Concrete custom makes each project for the client. Work includes decora
 - Based in: Winkler, Manitoba
 - Local service area: {{ area.local.summary }}
 - Extended service area ({{ area.extended.services | downcase }}): {{ area.extended.summary }}
-- Quotes: {{ base }}/v2/contact/
+- Quotes: {{ base }}/contact/
 
 ## Services
 
@@ -28,6 +25,6 @@ Creative Concrete custom makes each project for the client. Work includes decora
 {% endfor %}
 ## Optional
 
-- [Project gallery]({{ base }}/v2/gallery/): Photos of past projects, filterable by service
-- [About]({{ base }}/v2/about/): About the company
+- [Project gallery]({{ base }}/gallery/): Photos of past projects, filterable by service
+- [About]({{ base }}/about/): About the company
 - [Facebook](https://www.facebook.com/profile.php?id=61586069667008): Recent work and updates

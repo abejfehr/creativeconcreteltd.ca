@@ -1,12 +1,12 @@
 destination: docs
 
-# v2 redesign: one page per service, served at /v2/services/<name>/
+# One page per service, served at /services/<name>/
 collections:
   services:
     output: true
-    permalink: /v2/services/:name/
+    permalink: /services/:name/
 defaults:
   - scope:
       type: services
     values:
-      layout: v2-service
+      layout: service

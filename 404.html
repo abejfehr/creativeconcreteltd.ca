@@ -1,0 +1,24 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+<script>
+  // The redesign was previewed at /v2/ before it became the main site.
+  // Send any old /v2/ links to the same page at its new address.
+  if (/^\/v2(\/|$)/.test(location.pathname)) {
+    location.replace(location.pathname.replace(/^\/v2/, "") || "/");
+  }
+</script>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Page not found</h1>
+    <p class="lead">Sorry, we couldn't find that page. It may have moved when we updated the site.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Go to the home page</a>
+      <a class="btn btn-outline" href="/services/">See our services</a>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-# Used by the v2 pages. Most work is local; some services are worth travelling for.
+# Used across the site. Most work is local; some services are worth travelling for.
 # A service can override the local area with `service_area:` in its front matter.
 
 local:

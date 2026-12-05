@@ -1,0 +1,16 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign pages = site.html_pages | where_exp: "p", "p.sitemap != false" -%}
+  {%- for p in pages %}
+  {%- unless p.url contains "/v1/" %}
+  <url><loc>https://www.creativeconcreteltd.ca{{ p.url | replace: "index.html", "" }}</loc></url>
+  {%- endunless %}
+  {%- endfor %}
+  {%- for s in site.services %}
+  <url><loc>https://www.creativeconcreteltd.ca{{ s.url }}</loc></url>
+  {%- endfor %}
+</urlset>

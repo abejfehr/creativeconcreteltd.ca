@@ -1,6 +1,12 @@
 # [Creative Concrete](https://www.creativeconcreteltd.ca/)
 
-A Single-page HTML website for my brother's concrete business.
+A Jekyll website for my brother's concrete business.
+
+- Each service has its own page, written in `_services/` (one Markdown file per service).
+- Projects and photos come from `_data/stories.yml` and appear on the gallery and the matching service pages.
+- Service areas are set in `_data/service_area.yml`.
+- The previous single-page site is kept at `/v1/` (hidden from search engines).
+- Old `/v2/` preview links are redirected by `404.html`.
 
 ## How to add images
 

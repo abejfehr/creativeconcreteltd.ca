@@ -1,0 +1,55 @@
+---
+layout: default
+title: Gallery
+description: Photos of concrete patios, driveways, steps, countertops, pool decks and decorative work by Creative Concrete Ltd.
+lightbox: true
+---
+{%- assign services = site.services | sort: "order" -%}
+
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">Gallery</span>
+    </nav>
+    <h1>Project gallery</h1>
+    <p class="lead">A look at some of our past work. Click any project to see more photos.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {%- comment -%} Work out which services each project belongs to, for the filter buttons. {%- endcomment -%}
+    {%- capture cards -%}
+    {%- assign used = "" -%}
+    {%- for story in site.data.stories -%}
+      {%- assign t = story.title | downcase -%}
+      {%- assign story_services = "" -%}
+      {%- for s in services -%}
+        {%- assign hit = false -%}
+        {%- for tag in story.tags -%}{%- if s.match_tags contains tag %}{% assign hit = true %}{% endif -%}{%- endfor -%}
+        {%- for kw in s.match_keywords -%}{%- if t contains kw %}{% assign hit = true %}{% endif -%}{%- endfor -%}
+        {%- if hit -%}
+          {%- assign story_services = story_services | append: " " | append: s.slug -%}
+          {%- assign used = used | append: " " | append: s.slug -%}
+        {%- endif -%}
+      {%- endfor %}
+      {% include project-card.html story=story group=forloop.index services=story_services %}
+    {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign used_list = used | split: " " -%}
+
+    <div class="filters" role="group" aria-label="Filter projects by service">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All projects</button>
+      {%- for s in services %}
+      {%- if used_list contains s.slug %}
+      <button type="button" class="filter" data-filter="{{ s.slug }}" aria-pressed="false">{{ s.short_title | default: s.title }}</button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+
+    <div class="project-grid" id="gallery-grid">
+      {{ cards }}
+    </div>
+  </div>
+</section>

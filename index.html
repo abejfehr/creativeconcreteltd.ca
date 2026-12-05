@@ -1,3 +1,185 @@
 ---
 layout: default
+body_class: home
+lightbox: true
 ---
+{%- assign services = site.services | sort: "order" -%}
+
+<section class="hero">
+  <div class="hero-media">
+    {% picture hero images/originals/vanderveen/v-31.jpeg --alt Curved concrete steps with built-in lights leading up to a home at dusk %}
+  </div>
+  <div class="container hero-content">
+    <p class="eyebrow">Concrete contractor in Winkler, Manitoba</p>
+    <h1>Custom concrete, made for your home.</h1>
+    <p class="lead">
+      From stamped patios and driveways to hand-cast countertops, we make the
+      most of every concrete project by custom making it specifically for you.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="/contact/">Get a quote</a>
+      <a class="btn btn-outline-light btn-lg" href="/gallery/">See our work</a>
+    </div>
+  </div>
+</section>
+
+<section class="highlights" aria-label="Why Creative Concrete">
+  <div class="container highlights-grid">
+    <div class="highlight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <div><strong>Residential &amp; commercial</strong><span>Homes, shops and businesses</span></div>
+    </div>
+    <div class="highlight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+      <div><strong>Custom decorative work</strong><span>Stamped, coloured and one-of-a-kind</span></div>
+    </div>
+    <div class="highlight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>
+      <div><strong>Indoors &amp; out</strong><span>Countertops to driveways and everything in between</span></div>
+    </div>
+    <div class="highlight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div><strong>Pembina Valley &amp; beyond</strong><span>Based in Winkler; we travel for countertops &amp; furniture</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2>Our services</h2>
+      <p>Whether it's a new driveway or a custom vanity, every project gets the same attention to detail.</p>
+    </div>
+    <div class="service-grid">
+      {%- for s in services limit: 6 %}
+      <a class="service-card" href="{{ s.url }}">
+        <div class="service-card-media">
+          {% picture card images/originals/{{ s.image }} --alt {{ s.title }} %}
+        </div>
+        <div class="service-card-body">
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.summary }}</p>
+          <span class="link-arrow">Learn more</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="service-mini-grid">
+      {%- for s in services offset: 6 %}
+      <a class="service-mini" href="{{ s.url }}">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.summary }}</p>
+        <span class="link-arrow">Learn more</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container split">
+    <div class="split-media">
+      {% picture card images/originals/outdoor-patio-92-0.jpg --alt Covered concrete patio with an outdoor dining table %}
+    </div>
+    <div class="split-body prose">
+      <p class="eyebrow">Why Creative Concrete</p>
+      <h2>Every project is custom made for you</h2>
+      <p>
+        No two yards, kitchens or homes are the same, so no two of our projects
+        are either. We work with you on the layout, colours, patterns and
+        finishing details so that the finished concrete fits the way you live.
+      </p>
+      <ul class="checklist">
+        <li>Decorative finishes: stamped, coloured, exposed aggregate and more</li>
+        <li>Personal touches like logos, compasses, lighting and inlays</li>
+        <li>Structural work too: foundations, grade beams and retaining walls</li>
+      </ul>
+      <a class="btn btn-outline" href="/about/">About us</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Finishes</p>
+      <h2>Choose your look</h2>
+      <p>Most of our outdoor work can be done in any of these finishes, or a combination of them.</p>
+    </div>
+    <div class="finish-grid">
+      <div class="finish">
+        <h3>Stamped</h3>
+        <p>Patterns pressed into fresh concrete to look like slate, flagstone, brick, wood plank and more.</p>
+      </div>
+      <div class="finish">
+        <h3>Coloured</h3>
+        <p>Colour added to the concrete to complement your home, often paired with a contrasting border.</p>
+      </div>
+      <div class="finish">
+        <h3>Exposed aggregate</h3>
+        <p>The top layer is washed away to reveal the stone underneath, for a textured, natural look.</p>
+      </div>
+      <div class="finish">
+        <h3>Broom finish</h3>
+        <p>A classic, practical finish with fine grooves for grip. Ideal for driveways, sidewalks and pool decks.</p>
+      </div>
+      <div class="finish">
+        <h3>Sand wash</h3>
+        <p>A subtle, sandy texture that's slip-resistant and comfortable underfoot.</p>
+      </div>
+      <div class="finish">
+        <h3>Sealed</h3>
+        <p>A protective sealer brings out the colour and helps your concrete last. Existing concrete can be cleaned and resealed too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2>From our gallery</h2>
+      </div>
+      <a class="btn btn-outline" href="/gallery/">View all projects</a>
+    </div>
+    <div class="project-grid">
+      {%- for story in site.data.stories limit: 8 %}
+      {% include project-card.html story=story group=forloop.index %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section service-area">
+  <div class="container split split-reverse">
+    <div class="split-body prose">
+      <p class="eyebrow">Service area</p>
+      <h2>Where we work</h2>
+      <p>
+        We're based in Winkler. Most of our work is in the Pembina Valley, and
+        we'll go a lot further for concrete countertops and furniture.
+      </p>
+      <h3 class="area-heading">Concrete work</h3>
+      <ul class="town-list">
+        {%- for town in site.data.service_area.local.towns %}
+        <li>{{ town }}</li>
+        {%- endfor %}
+        <li>and surrounding areas</li>
+      </ul>
+      <h3 class="area-heading">Countertops, tables &amp; benches</h3>
+      <p>
+        We travel for countertops and custom concrete furniture across
+        {{ site.data.service_area.extended.summary }}. See our
+        <a href="/services/countertops/">countertops</a> and
+        <a href="/services/decorative/">furniture</a>.
+      </p>
+      <p class="area-note">Not sure if you're in our area? Just ask.</p>
+    </div>
+    <div class="split-media">
+      {% picture card images/originals/stamped-veranda-with-lights-12-0.jpg --alt Stamped concrete veranda with lights %}
+    </div>
+  </div>
+</section>
